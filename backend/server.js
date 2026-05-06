@@ -19,3 +19,12 @@ app.get('/', (req, res) => res.json({ message: 'Team Task Manager API Running (i
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT} (no MongoDB needed)`));
+const path = require('path');
+
+// Static files serve karne ke liye
+app.use(express.static(path.join(__dirname, '../frontend/build')));
+
+// Kisi bhi route par index.html bhejni hai
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, '../frontend/build', 'index.html'));
+});
